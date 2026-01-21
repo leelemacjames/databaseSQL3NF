@@ -1,0 +1,916 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB CS SL - Database Systems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: -25px -25px 25px -25px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .sql-editor {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            margin: 15px 0;
+            background: #f8f8f8;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .question {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .option {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f5f5f5;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #e8e8e8;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background: #667eea;
+            color: white;
+        }
+        
+        .option.correct {
+            background: #28a745;
+            color: white;
+        }
+        
+        .option.incorrect {
+            background: #dc3545;
+            color: white;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        .key-concept {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+        
+        input[type="text"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            width: 100%;
+            margin: 5px 0;
+            font-size: 1em;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .score {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: 600;
+            color: #667eea;
+            z-index: 1000;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="score" id="scoreDisplay">Score: 0/0</div>
+    
+    <div class="container">
+        <header>
+            <h1>📊 Database Systems</h1>
+            <p class="subtitle">IB Computer Science SL - Interactive Learning Module</p>
+        </header>
+        
+        <div class="content">
+            <!-- SECTION 1: CORE CONCEPTS -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>🎯 Core Concepts</h2>
+                </div>
+                
+                <div class="key-concept">
+                    <h3>What is a Database?</h3>
+                    <p>A <strong>database</strong> is an organized collection of structured data stored electronically. A <strong>Database Management System (DBMS)</strong> is software that manages this data efficiently.</p>
+                </div>
+                
+                <h3>Key Terminology</h3>
+                <table>
+                    <tr>
+                        <th>Term</th>
+                        <th>Definition</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Table (Relation)</strong></td>
+                        <td>Collection of related data organized in rows and columns</td>
+                        <td>Students, Courses, Grades</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Record (Tuple)</strong></td>
+                        <td>A single row in a table representing one entity</td>
+                        <td>One student's information</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Field (Attribute)</strong></td>
+                        <td>A column in a table representing one property</td>
+                        <td>StudentID, Name, Email</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Primary Key</strong></td>
+                        <td>Unique identifier for each record</td>
+                        <td>StudentID (must be unique)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Foreign Key</strong></td>
+                        <td>Field that links to primary key in another table</td>
+                        <td>StudentID in Grades table</td>
+                    </tr>
+                </table>
+                
+                <h3>Data Types</h3>
+                <table>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Example Values</th>
+                    </tr>
+                    <tr>
+                        <td><code>INTEGER</code></td>
+                        <td>Whole numbers</td>
+                        <td>42, -17, 0</td>
+                    </tr>
+                    <tr>
+                        <td><code>FLOAT/REAL</code></td>
+                        <td>Decimal numbers</td>
+                        <td>3.14, -0.5, 98.6</td>
+                    </tr>
+                    <tr>
+                        <td><code>VARCHAR(n)</code></td>
+                        <td>Variable-length text (max n chars)</td>
+                        <td>'John Smith', 'IB CS'</td>
+                    </tr>
+                    <tr>
+                        <td><code>TEXT</code></td>
+                        <td>Large amounts of text</td>
+                        <td>Essay content, descriptions</td>
+                    </tr>
+                    <tr>
+                        <td><code>DATE</code></td>
+                        <td>Calendar dates</td>
+                        <td>'2024-03-15'</td>
+                    </tr>
+                    <tr>
+                        <td><code>BOOLEAN</code></td>
+                        <td>True/False values</td>
+                        <td>TRUE, FALSE</td>
+                    </tr>
+                </table>
+                
+                <h3>Relationships</h3>
+                
+                <h3>One-to-Many (1:M)</h3>
+                <p>Most common relationship: One record in Table A relates to many records in Table B</p>
+                <div class="key-concept">
+                    <strong>Example:</strong> One Student can enroll in many Courses<br>
+                    One Teacher can teach many Classes
+                </div>
+                
+                <h3>Many-to-Many (M:N)</h3>
+                <p>Requires a junction table to implement</p>
+                <div class="key-concept">
+                    <strong>Example:</strong> Students ↔ Enrollments ↔ Courses<br>
+                    Many students can take many courses
+                </div>
+                
+                <h3>One-to-One (1:1)</h3>
+                <p>Rare: One record in Table A relates to exactly one record in Table B</p>
+                <div class="key-concept">
+                    <strong>Example:</strong> Student ↔ StudentProfile (extended info)
+                </div>
+                
+                <h3>Example Database Schema</h3>
+                
+                <h3>Students Table</h3>
+                <table>
+                    <tr>
+                        <th>StudentID (PK)</th>
+                        <th>FirstName</th>
+                        <th>LastName</th>
+                        <th>Email</th>
+                        <th>YearGroup</th>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>Emma</td>
+                        <td>Watson</td>
+                        <td>ewatson@dwight.edu</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>1002</td>
+                        <td>James</td>
+                        <td>Chen</td>
+                        <td>jchen@dwight.edu</td>
+                        <td>11</td>
+                    </tr>
+                    <tr>
+                        <td>1003</td>
+                        <td>Sofia</td>
+                        <td>Rodriguez</td>
+                        <td>srodriguez@dwight.edu</td>
+                        <td>12</td>
+                    </tr>
+                </table>
+                
+                <h3>Courses Table</h3>
+                <table>
+                    <tr>
+                        <th>CourseID (PK)</th>
+                        <th>CourseName</th>
+                        <th>Level</th>
+                        <th>Credits</th>
+                    </tr>
+                    <tr>
+                        <td>CS101</td>
+                        <td>Computer Science SL</td>
+                        <td>Standard</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>PHY201</td>
+                        <td>Physics HL</td>
+                        <td>Higher</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>MATH301</td>
+                        <td>Mathematics AA HL</td>
+                        <td>Higher</td>
+                        <td>4</td>
+                    </tr>
+                </table>
+                
+                <h3>Enrollments Table (Junction Table)</h3>
+                <table>
+                    <tr>
+                        <th>EnrollmentID (PK)</th>
+                        <th>StudentID (FK)</th>
+                        <th>CourseID (FK)</th>
+                        <th>Grade</th>
+                        <th>Semester</th>
+                    </tr>
+                    <tr>
+                        <td>5001</td>
+                        <td>1001</td>
+                        <td>CS101</td>
+                        <td>7</td>
+                        <td>Fall 2024</td>
+                    </tr>
+                    <tr>
+                        <td>5002</td>
+                        <td>1001</td>
+                        <td>MATH301</td>
+                        <td>6</td>
+                        <td>Fall 2024</td>
+                    </tr>
+                    <tr>
+                        <td>5003</td>
+                        <td>1002</td>
+                        <td>PHY201</td>
+                        <td>7</td>
+                        <td>Fall 2024</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- SECTION 2: SQL PRACTICE -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>💻 SQL Practice</h2>
+                </div>
+                
+                <div class="key-concept">
+                    <h3>SQL (Structured Query Language)</h3>
+                    <p>The standard language for interacting with relational databases. Four main categories:</p>
+                    <ul>
+                        <li><strong>SELECT</strong> - Query data</li>
+                        <li><strong>INSERT</strong> - Add new records</li>
+                        <li><strong>UPDATE</strong> - Modify existing records</li>
+                        <li><strong>DELETE</strong> - Remove records</li>
+                    </ul>
+                </div>
+                
+                <h3>Challenge 1: Basic SELECT</h3>
+                <p>Write a query to retrieve all students from Year 12:</p>
+                <textarea class="sql-editor" id="sql1" placeholder="SELECT * FROM Students WHERE ..."></textarea>
+                <button class="btn" onclick="checkSQL(1, 'SELECT * FROM Students WHERE YearGroup = 12')">Check Answer</button>
+                <div id="result1"></div>
+                
+                <h3>Challenge 2: JOIN Query</h3>
+                <p>Write a query to show student names with their enrolled courses:</p>
+                <textarea class="sql-editor" id="sql2" placeholder="SELECT Students.FirstName, Students.LastName, Courses.CourseName FROM ..."></textarea>
+                <button class="btn" onclick="checkSQL(2, 'SELECT Students.FirstName, Students.LastName, Courses.CourseName FROM Students JOIN Enrollments ON Students.StudentID = Enrollments.StudentID JOIN Courses ON Enrollments.CourseID = Courses.CourseID')">Check Answer</button>
+                <div id="result2"></div>
+                
+                <h3>Challenge 3: Aggregation</h3>
+                <p>Write a query to count how many students are enrolled in each course:</p>
+                <textarea class="sql-editor" id="sql3" placeholder="SELECT Courses.CourseName, COUNT(*) ..."></textarea>
+                <button class="btn" onclick="checkSQL(3, 'SELECT Courses.CourseName, COUNT(*) AS StudentCount FROM Courses JOIN Enrollments ON Courses.CourseID = Enrollments.CourseID GROUP BY Courses.CourseName')">Check Answer</button>
+                <div id="result3"></div>
+                
+                <h3>Challenge 4: INSERT Statement</h3>
+                <p>Write a query to insert a new student named "Alex Taylor" with StudentID 1004, email "ataylor@dwight.edu", in Year 11:</p>
+                <textarea class="sql-editor" id="sql4" placeholder="INSERT INTO Students ..."></textarea>
+                <button class="btn" onclick="checkSQL(4, 'INSERT INTO Students (StudentID, FirstName, LastName, Email, YearGroup) VALUES (1004, \\'Alex\\', \\'Taylor\\', \\'ataylor@dwight.edu\\', 11)')">Check Answer</button>
+                <div id="result4"></div>
+                
+                <h3>Challenge 5: UPDATE with Condition</h3>
+                <p>Write a query to update Emma Watson's grade to 7 in CS101:</p>
+                <textarea class="sql-editor" id="sql5" placeholder="UPDATE Enrollments SET ..."></textarea>
+                <button class="btn" onclick="checkSQL(5, 'UPDATE Enrollments SET Grade = 7 WHERE StudentID = 1001 AND CourseID = \\'CS101\\'')">Check Answer</button>
+                <div id="result5"></div>
+                
+                <div class="key-concept" style="margin-top: 30px;">
+                    <h3>📚 SQL Cheat Sheet</h3>
+                    <p><code>SELECT column1, column2 FROM table WHERE condition;</code></p>
+                    <p><code>SELECT * FROM table ORDER BY column ASC/DESC;</code></p>
+                    <p><code>SELECT column, COUNT(*) FROM table GROUP BY column;</code></p>
+                    <p><code>SELECT t1.col, t2.col FROM table1 t1 JOIN table2 t2 ON t1.id = t2.id;</code></p>
+                    <p><code>INSERT INTO table (col1, col2) VALUES (val1, val2);</code></p>
+                    <p><code>UPDATE table SET column = value WHERE condition;</code></p>
+                    <p><code>DELETE FROM table WHERE condition;</code></p>
+                </div>
+            </div>
+            
+            <!-- SECTION 3: NORMALIZATION -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>🔄 Database Normalization</h2>
+                </div>
+                
+                <div class="key-concept">
+                    <h3>Why Normalize?</h3>
+                    <p><strong>Normalization</strong> is the process of organizing data to:</p>
+                    <ul>
+                        <li>Eliminate redundancy (duplicate data)</li>
+                        <li>Ensure data integrity</li>
+                        <li>Make updates easier and safer</li>
+                        <li>Reduce storage space</li>
+                    </ul>
+                </div>
+                
+                <h3>Unnormalized Form (UNF)</h3>
+                <p>Data with repeating groups and redundancy:</p>
+                <table>
+                    <tr>
+                        <th>StudentID</th>
+                        <th>StudentName</th>
+                        <th>Courses</th>
+                        <th>Grades</th>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>Emma Watson</td>
+                        <td>CS101, MATH301</td>
+                        <td>7, 6</td>
+                    </tr>
+                </table>
+                <p style="color: #dc3545; margin-top: 10px;">❌ Problem: Multiple values in single cells</p>
+                
+                <h3>First Normal Form (1NF)</h3>
+                <p>Each cell contains only atomic (single) values:</p>
+                <table>
+                    <tr>
+                        <th>StudentID</th>
+                        <th>StudentName</th>
+                        <th>Course</th>
+                        <th>Grade</th>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>Emma Watson</td>
+                        <td>CS101</td>
+                        <td>7</td>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>Emma Watson</td>
+                        <td>MATH301</td>
+                        <td>6</td>
+                    </tr>
+                </table>
+                <p style="color: #ffc107; margin-top: 10px;">⚠️ Still has redundancy: StudentName repeated</p>
+                
+                <h3>Second Normal Form (2NF)</h3>
+                <p>1NF + No partial dependencies (all non-key attributes depend on the whole primary key)</p>
+                
+                <p><strong>Students Table:</strong></p>
+                <table style="margin-bottom: 20px;">
+                    <tr>
+                        <th>StudentID (PK)</th>
+                        <th>StudentName</th>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>Emma Watson</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Enrollments Table:</strong></p>
+                <table>
+                    <tr>
+                        <th>StudentID (FK)</th>
+                        <th>Course</th>
+                        <th>Grade</th>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>CS101</td>
+                        <td>7</td>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>MATH301</td>
+                        <td>6</td>
+                    </tr>
+                </table>
+                <p style="color: #28a745; margin-top: 10px;">✓ Better, but Course details might be duplicated</p>
+                
+                <h3>Third Normal Form (3NF)</h3>
+                <p>2NF + No transitive dependencies (non-key attributes don't depend on other non-key attributes)</p>
+                
+                <p><strong>Students Table:</strong></p>
+                <table style="margin-bottom: 20px;">
+                    <tr>
+                        <th>StudentID (PK)</th>
+                        <th>StudentName</th>
+                    </tr>
+                    <tr>
+                        <td>1001</td>
+                        <td>Emma Watson</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Courses Table:</strong></p>
+                <table style="margin-bottom: 20px;">
+                    <tr>
+                        <th>CourseID (PK)</th>
+                        <th>CourseName</th>
+                        <th>Credits</th>
+                    </tr>
+                    <tr>
+                        <td>CS101</td>
+                        <td>Computer Science SL</td>
+                        <td>3</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Enrollments Table:</strong></p>
+                <table>
+                    <tr>
+                        <th>EnrollmentID (PK)</th>
+                        <th>StudentID (FK)</th>
+                        <th>CourseID (FK)</th>
+                        <th>Grade</th>
+                    </tr>
+                    <tr>
+                        <td>5001</td>
+                        <td>1001</td>
+                        <td>CS101</td>
+                        <td>7</td>
+                    </tr>
+                </table>
+                <p style="color: #28a745; margin-top: 10px;">✓ Fully normalized: No redundancy, maximum flexibility</p>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 30px;">
+                    <h3>Interactive Exercise</h3>
+                    <p>Given this unnormalized table, identify the tables needed for 3NF:</p>
+                    <table style="margin: 15px 0;">
+                        <tr>
+                            <th>OrderID</th>
+                            <th>CustomerName</th>
+                            <th>CustomerEmail</th>
+                            <th>ProductName</th>
+                            <th>ProductPrice</th>
+                            <th>Quantity</th>
+                        </tr>
+                        <tr>
+                            <td>001</td>
+                            <td>Alice Brown</td>
+                            <td>alice@email.com</td>
+                            <td>Laptop</td>
+                            <td>£999</td>
+                            <td>2</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>How many tables do you need for 3NF?</strong></p>
+                    <input type="text" id="norm-tables" placeholder="Enter number (e.g., 3)">
+                    
+                    <p><strong>Name the tables (comma-separated):</strong></p>
+                    <input type="text" id="norm-names" placeholder="e.g., Customers, Products, Orders">
+                    
+                    <button class="btn" onclick="checkNormalization()">Check Answer</button>
+                    <div id="norm-result"></div>
+                </div>
+            </div>
+            
+            <!-- SECTION 4: ASSESSMENT QUIZ -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>📝 Assessment Quiz</h2>
+                </div>
+                
+                <div class="question" id="q1">
+                    <p><strong>Question 1:</strong> What is the main purpose of a primary key?</p>
+                    <div class="option" onclick="selectAnswer(1, 'A', false)">A) To store the largest value in a table</div>
+                    <div class="option" onclick="selectAnswer(1, 'B', true)">B) To uniquely identify each record in a table</div>
+                    <div class="option" onclick="selectAnswer(1, 'C', false)">C) To link two tables together</div>
+                    <div class="option" onclick="selectAnswer(1, 'D', false)">D) To sort records alphabetically</div>
+                </div>
+                
+                <div class="question" id="q2">
+                    <p><strong>Question 2:</strong> Which SQL keyword is used to retrieve data from a database?</p>
+                    <div class="option" onclick="selectAnswer(2, 'A', false)">A) GET</div>
+                    <div class="option" onclick="selectAnswer(2, 'B', false)">B) RETRIEVE</div>
+                    <div class="option" onclick="selectAnswer(2, 'C', true)">C) SELECT</div>
+                    <div class="option" onclick="selectAnswer(2, 'D', false)">D) FETCH</div>
+                </div>
+                
+                <div class="question" id="q3">
+                    <p><strong>Question 3:</strong> What type of relationship requires a junction table?</p>
+                    <div class="option" onclick="selectAnswer(3, 'A', false)">A) One-to-One</div>
+                    <div class="option" onclick="selectAnswer(3, 'B', false)">B) One-to-Many</div>
+                    <div class="option" onclick="selectAnswer(3, 'C', true)">C) Many-to-Many</div>
+                    <div class="option" onclick="selectAnswer(3, 'D', false)">D) All relationships require junction tables</div>
+                </div>
+                
+                <div class="question" id="q4">
+                    <p><strong>Question 4:</strong> In 1NF, what must be true about each cell?</p>
+                    <div class="option" onclick="selectAnswer(4, 'A', true)">A) Each cell must contain only one value (atomic)</div>
+                    <div class="option" onclick="selectAnswer(4, 'B', false)">B) Each cell must be a number</div>
+                    <div class="option" onclick="selectAnswer(4, 'C', false)">C) Each cell must have a foreign key</div>
+                    <div class="option" onclick="selectAnswer(4, 'D', false)">D) Each cell must be unique</div>
+                </div>
+                
+                <div class="question" id="q5">
+                    <p><strong>Question 5:</strong> What does a foreign key do?</p>
+                    <div class="option" onclick="selectAnswer(5, 'A', false)">A) It's a key from another country's database</div>
+                    <div class="option" onclick="selectAnswer(5, 'B', true)">B) It creates a link between two tables by referencing a primary key</div>
+                    <div class="option" onclick="selectAnswer(5, 'C', false)">C) It encrypts sensitive data</div>
+                    <div class="option" onclick="selectAnswer(5, 'D', false)">D) It automatically sorts records</div>
+                </div>
+                
+                <div class="question" id="q6">
+                    <p><strong>Question 6:</strong> Which SQL clause filters results based on a condition?</p>
+                    <div class="option" onclick="selectAnswer(6, 'A', false)">A) FILTER</div>
+                    <div class="option" onclick="selectAnswer(6, 'B', true)">B) WHERE</div>
+                    <div class="option" onclick="selectAnswer(6, 'C', false)">C) IF</div>
+                    <div class="option" onclick="selectAnswer(6, 'D', false)">D) SELECT</div>
+                </div>
+                
+                <div class="question" id="q7">
+                    <p><strong>Question 7:</strong> What is data redundancy?</p>
+                    <div class="option" onclick="selectAnswer(7, 'A', false)">A) Having too much storage space</div>
+                    <div class="option" onclick="selectAnswer(7, 'B', true)">B) Storing the same data in multiple places</div>
+                    <div class="option" onclick="selectAnswer(7, 'C', false)">C) Encrypting data for security</div>
+                    <div class="option" onclick="selectAnswer(7, 'D', false)">D) Using backup systems</div>
+                </div>
+                
+                <div class="question" id="q8">
+                    <p><strong>Question 8:</strong> What does the JOIN operation do?</p>
+                    <div class="option" onclick="selectAnswer(8, 'A', false)">A) Adds two numbers together</div>
+                    <div class="option" onclick="selectAnswer(8, 'B', false)">B) Connects to another database</div>
+                    <div class="option" onclick="selectAnswer(8, 'C', true)">C) Combines rows from two or more tables based on a related column</div>
+                    <div class="option" onclick="selectAnswer(8, 'D', false)">D) Creates a new table</div>
+                </div>
+                
+                <button class="btn" onclick="showResults()" style="margin-top: 20px;">Submit Quiz</button>
+                <div id="quiz-results"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let score = 0;
+        let attempted = 0;
+        let quizAnswers = {};
+        
+        function normalizeSQL(sql) {
+            return sql.toLowerCase()
+                .replace(/\s+/g, ' ')
+                .replace(/\s*=\s*/g, '=')
+                .replace(/\s*,\s*/g, ',')
+                .trim();
+        }
+        
+        function checkSQL(num, expected) {
+            const userAnswer = document.getElementById('sql' + num).value;
+            const resultDiv = document.getElementById('result' + num);
+            
+            const normalizedUser = normalizeSQL(userAnswer);
+            const normalizedExpected = normalizeSQL(expected);
+            
+            const keywords = normalizedExpected.match(/\b(select|from|where|join|on|group by|order by|insert|update|delete|count|and)\b/g);
+            let matches = 0;
+            
+            if (keywords) {
+                keywords.forEach(keyword => {
+                    if (normalizedUser.includes(keyword)) {
+                        matches++;
+                    }
+                });
+            }
+            
+            const percentMatch = keywords ? (matches / keywords.length) : 0;
+            
+            if (percentMatch >= 0.8) {
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = '✓ Correct! Well done.';
+                score++;
+            } else if (percentMatch >= 0.5) {
+                resultDiv.className = 'result info';
+                resultDiv.innerHTML = '⚠ Close, but check your syntax. Expected something like:<br><code>' + expected + '</code>';
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '✗ Not quite. Review the expected query:<br><code>' + expected + '</code>';
+            }
+            
+            attempted++;
+            updateScore();
+        }
+        
+        function checkNormalization() {
+            const numTables = document.getElementById('norm-tables').value.trim();
+            const tableNames = document.getElementById('norm-names').value.toLowerCase().trim();
+            const resultDiv = document.getElementById('norm-result');
+            
+            const correctNum = numTables === '3' || numTables === '4';
+            const hasCustomers = tableNames.includes('customer');
+            const hasProducts = tableNames.includes('product');
+            const hasOrders = tableNames.includes('order');
+            
+            if (correctNum && hasCustomers && hasProducts && hasOrders) {
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = '✓ Excellent! You correctly identified the need for:<br>• Customers (CustomerID, CustomerName, CustomerEmail)<br>• Products (ProductID, ProductName, ProductPrice)<br>• Orders (OrderID, CustomerID, ProductID, Quantity)';
+                score++;
+                attempted++;
+                updateScore();
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '✗ Review: You need 3 tables - Customers, Products, and Orders (or OrderDetails) to eliminate redundancy.';
+            }
+        }
+        
+        function selectAnswer(questionNum, option, correct) {
+            const question = document.getElementById('q' + questionNum);
+            const options = question.querySelectorAll('.option');
+            
+            quizAnswers[questionNum] = { option, correct };
+            
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            event.target.classList.add('selected');
+        }
+        
+        function showResults() {
+            let quizScore = 0;
+            const total = 8;
+            
+            for (let i = 1; i <= total; i++) {
+                const question = document.getElementById('q' + i);
+                const options = question.querySelectorAll('.option');
+                
+                if (quizAnswers[i]) {
+                    if (quizAnswers[i].correct) {
+                        quizScore++;
+                    }
+                    
+                    options.forEach((opt) => {
+                        const optText = opt.textContent;
+                        const isCorrect = (optText.includes('B)') && (i === 1 || i === 5 || i === 6 || i === 7)) ||
+                                        (optText.includes('C)') && (i === 2 || i === 3 || i === 8)) ||
+                                        (optText.includes('A)') && i === 4);
+                        
+                        if (isCorrect) {
+                            opt.classList.add('correct');
+                        } else if (opt.classList.contains('selected') && !quizAnswers[i].correct) {
+                            opt.classList.add('incorrect');
+                        }
+                    });
+                }
+            }
+            
+            const percentage = Math.round((quizScore / total) * 100);
+            const resultDiv = document.getElementById('quiz-results');
+            
+            let grade = '';
+            if (percentage >= 90) grade = '7';
+            else if (percentage >= 80) grade = '6';
+            else if (percentage >= 70) grade = '5';
+            else if (percentage >= 60) grade = '4';
+            else if (percentage >= 50) grade = '3';
+            else if (percentage >= 40) grade = '2';
+            else grade = '1';
+            
+            resultDiv.className = 'result ' + (percentage >= 70 ? 'success' : percentage >= 50 ? 'info' : 'error');
+            resultDiv.innerHTML = `
+                <h3>Quiz Results</h3>
+                <p style="font-size: 1.2em;">Score: ${quizScore}/${total} (${percentage}%)</p>
+                <p style="font-size: 1.1em;">IB Grade: ${grade}</p>
+                <p>${percentage >= 70 ? 'Excellent work!' : percentage >= 50 ? 'Good effort - review the concepts you missed.' : 'Keep studying - review the Core Concepts section.'}</p>
+            `;
+            
+            score += quizScore;
+            attempted += total;
+            updateScore();
+        }
+        
+        function updateScore() {
+            document.getElementById('scoreDisplay').textContent = `Score: ${score}/${attempted}`;
+        }
+    </script>
+</body>
+</html>
